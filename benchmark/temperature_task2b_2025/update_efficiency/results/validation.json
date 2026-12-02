@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "method": "Independent scalar/Decimal path replay and direct index bootstrap; no production imports",
+  "numeric_checks": 2382,
+  "independent_intervals_checked": 624,
+  "complete_paths_checked": 2190,
+  "baseline_summary_rows_checked": 12,
+  "replay_summary_rows_checked": 30,
+  "source_hashes_match": true,
+  "semantic_unit_tests": 6,
+  "raw_values_match_parent_scores_and_revision_summaries": true
+}

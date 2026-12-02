@@ -1,0 +1,17 @@
+{
+  "temperature_dates": 365,
+  "temperature_cases": 5110,
+  "rainfall_dates": 308,
+  "draws": 2000,
+  "block_days": [
+    7,
+    14
+  ],
+  "seed": 3522,
+  "inputs": {
+    "reproduction_data/06_hko_gfs_temperature_2025/cases.csv": "154567733bbe08c48c1cd0476ed9cd675e935eaecaf089dd0b27c1afedb05f0b",
+    "reproduction_data/05_gfs_daily_rainfall_2025/comparison_inputs/daily_comparison.csv": "02cbdd78faa6c88c7e909eb5d0feae63272ddd6ac8183477d7326d0a6e12ce7d",
+    "reproduction_data/02_hko_observations/weather_context_2022-2025.csv.gz": "32baeead27e8f7295b3ae2162e14e0480bf66a7ec0e04360f4e93aaa612da82a",
+    "reproduction_data/02_hko_observations/hq_temperature_1991-2025.csv.gz": "29c35131b8fe1be3bf7f2c7ba0c2feb4575265fa5e1c0abf6061f337e7def187"
+  }
+}

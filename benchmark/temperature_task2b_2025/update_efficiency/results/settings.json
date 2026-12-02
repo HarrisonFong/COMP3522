@@ -1,0 +1,46 @@
+{
+  "analysis_date_hkt": "2026-11-19",
+  "source_sha256": {
+    "cases.csv": "154567733bbe08c48c1cd0476ed9cd675e935eaecaf089dd0b27c1afedb05f0b",
+    "revision_pairs.csv": "7c865251434193b26e6c724d98344449988a67813636929a22deacf790031685",
+    "revision_summary.csv": "8501292f84db979bfc79c9c42b32077382af1493e79799ca5b35a757e374035a",
+    "scores.csv": "bfed9e4ac077508dc67f0991293076911a74e22c959bece8a9e184987b17e204"
+  },
+  "products": [
+    "hko",
+    "nearest",
+    "bilinear"
+  ],
+  "variables": [
+    "tmax",
+    "tmin"
+  ],
+  "n_dates": 365,
+  "opportunities_per_path": 6,
+  "common_precision": "integer Celsius, half away from zero; observations unchanged",
+  "native_change_tolerance_c": 1e-10,
+  "policy_thresholds_c": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "forced_D1_refresh": false,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 3522,
+  "calendar_blocks": [
+    7,
+    14
+  ],
+  "numpy_version": "2.5.3",
+  "source_files_unchanged": true,
+  "limits": [
+    "retrospective temperature reconstruction proxy",
+    "historical public availability unverified",
+    "different forecast ages",
+    "one station, one year",
+    "marginal CIs, no multiplicity adjustment",
+    "common integer display is analyst-created",
+    "thresholds not optimized or independently validated"
+  ]
+}

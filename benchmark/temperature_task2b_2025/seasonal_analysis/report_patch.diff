@@ -1,0 +1,62 @@
+--- a/main.tex
++++ b/main.tex
+@@ -479,6 +479,42 @@
+ \label{fig:gfs_rain}
+ \end{figure}
+ 
++\FloatBarrier
++\subsubsection{Seasonal Performance and Error Diagnostics}
++
++The 2025 temperature comparison used the same 365 Headquarters dates and all seven leads in each product. We grouped the target dates by HKO meteorological season, with winter comprising January, February and December 2025 (90 winter, 92 spring, 92 summer and 91 autumn dates) \cite{hko_meteorological_seasons}. Figure~\ref{fig:task2b_seasonal} shows the paired bilinear-GFS-minus-HKO MAE gap. Across leads, the daily maximum-temperature gap was $1.15^\circ$C in winter, $1.97^\circ$C in spring, $1.85^\circ$C in summer and $1.67^\circ$C in autumn. The spring-minus-winter gap was $0.82^\circ$C (95\% block CI: $0.15$ to $1.46^\circ$C), and the summer-minus-winter gap was $0.70^\circ$C ($0.30$ to $1.10^\circ$C). Both intervals excluded zero with 14-day blocks as well. The minimum-temperature gaps were smaller, and the pooled winter and summer intervals for that outcome included zero. The intervals are pointwise and describe variation within the 2025 sample.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\textwidth]{task2b_seasonal_temperature.pdf}
++\caption{Seasonal differences in daily temperature MAE at HKO Headquarters in 2025. Positive values mean lower HKO error. Shading shows pointwise 95\% intervals from 2,000 paired seven-day calendar-block resamples, with all leads for a target date resampled together. The panels use different vertical scales.}
++\label{fig:task2b_seasonal}
++\end{figure}
++
++Below-observation forecasts accounted for most of the maximum-temperature gap. Bilinear GFS mean bias was $-3.29^\circ$C in spring and $-2.06^\circ$C in winter, compared with $-0.21^\circ$C and $-0.17^\circ$C for HKO. Splitting absolute error into contributions from forecasts below and above the observation showed that the spring-minus-winter gap included $1.00^\circ$C more excess below-observation error, partly offset by $0.18^\circ$C less excess above-observation error. Among days within the same season, 20 percentage points more observed mean cloud cover was associated with a $0.61^\circ$C smaller maximum-temperature MAE gap (95\% CI: $0.45$ to $0.83^\circ$C smaller), after accounting for absolute day-to-day changes in observed maxima. This association describes the sample and does not establish a causal cloud effect.
++
++Nearest-grid GFS increased the seasonal maximum-temperature gaps by $0.14$--$0.17^\circ$C. Using only in-day three-hourly bilinear samples changed them by at most $0.04^\circ$C. Both checks retained the spring and summer versus winter pattern. Forecast age and local adjustment remain possible contributors \cite{project_temperature}.
++
++\paragraph{Seasonal daily rainfall.} Table~\ref{tab:task2b_rain_seasonal} summarises the 308 shared numeric days. The summer GFS-minus-HKO MAE gap was $6.61$~mm (95\% block CI: $2.77$ to $10.91$~mm), whereas the other seasonal intervals included zero. The spring MAE gap changed from $-5.02$~mm to $+0.32$~mm when 30 May was omitted from both workflows. The incomplete HKO composite excludes the 24 September heavy-rain case. These are comparisons of the reconstructed daily workflows \cite{project_benchmark_rainfall}.
++
++\begin{table}[htbp]
++\centering
++\small
++\begin{tabular}{lrrrrr}
++\hline
++Season & Days & HKO MAE & GFS MAE & HKO RMSE & GFS RMSE \\
++\hline
++Winter & 73 & 0.37 & 0.45 & 1.73 & 1.84 \\
++Spring & 72 & 7.16 & 2.13 & 45.95 & 4.92 \\
++Summer & 89 & 10.07 & 16.68 & 28.55 & 43.05 \\
++Autumn & 74 & 3.78 & 5.17 & 11.93 & 15.47 \\
++\hline
++\end{tabular}
++\caption{Seasonal 2025 daily rainfall errors at Headquarters on shared numeric dates. Scores are in mm, and GFS uses bilinear grid extraction. The spring sample includes 30 May.}
++\label{tab:task2b_rain_seasonal}
++\end{table}
++\FloatBarrier
++
+ \subsection{Summary of Approaches and Outcomes}
+ The analyses do not all answer the same question. Table~\ref{tab:approach_summary} places the main findings alongside results that were inconclusive or could not be established. Further subgroup and sensitivity outputs are retained in the cited project analyses.
+ 
+@@ -517,7 +553,7 @@
+ 
+ Taken together, Task 1 explains why the benchmark needs more than a single accuracy score. Temperature and RH results depend on lead and reference; PSR depends on the event proxy; revisions can be small without being useful. Task 2 turns these lessons into a procedure: define the target first, then align products and observations before interpreting differences. The case studies test the procedure on particular products, not the claim that every future output can already be compared.
+ 
+-The 2025 case studies show what a shared verification target makes possible. On the matched Headquarters cases, HKO had lower temperature MAE at every tested lead, with a larger advantage for daily maxima than minima. Neither rainfall workflow had a clear overall advantage. GFS had lower RMSE in the primary rainfall comparison, and omitting one exceptionally large HKO error as a sensitivity check reversed the ranking. The rainfall result illustrates why the benchmark specifies an error metric as well as a common observation, target window and forecast selection rule \cite{project_benchmark,project_temperature,project_benchmark_rainfall}.
++The 2025 case studies show what a shared verification target makes possible. On the matched Headquarters cases, HKO had lower temperature MAE at every tested lead, with a larger advantage for daily maxima than minima. The maximum-temperature MAE gap was larger in spring and summer than in winter, with more GFS error from forecasts below the observation. Neither rainfall workflow had a clear overall advantage, although HKO had lower summer MAE on the shared days. GFS had lower RMSE in the primary rainfall comparison, and omitting one exceptionally large HKO error as a sensitivity check reversed the ranking. The rainfall result illustrates why the benchmark specifies an error metric as well as a common observation, target window and forecast selection rule \cite{project_benchmark,project_temperature,project_benchmark_rainfall}.
+ 
+ \subsection{Limitations}
+ 
+@@ -598,6 +634,7 @@
+ 
+ \bibitem{hko_tc_annual} Hong Kong Observatory. \emph{Tropical Cyclone Annual Publications, 2022--2025}, Table 4.3 of each year. \url{https://www.hko.gov.hk/en/publica/pubtc.htm}
+ \bibitem{hko_tc_besttrack} Hong Kong Observatory. \emph{Tropical Cyclone Best Track Data (Post Analysis), 2022--2025}. \url{https://data.gov.hk/en-data/dataset/hk-hko-rss-tropical-cyclone-best-track-data}
++\bibitem{hko_meteorological_seasons} Hong Kong Observatory. \emph{Definition of Seasons}. \url{https://www.weather.gov.hk/en/education/climate/general-climatology/00545-definition-of-seasons.html}
+ \end{thebibliography}
+ 
+ \clearpage

@@ -1,0 +1,7 @@
+predictor,outcome,estimate,lo,hi,n_dates
+cloud_per_20_percentage_points,bilinear_gap,-0.61292867,-0.82582810,-0.44993763,365
+cloud_per_20_percentage_points,bilinear_error,0.63896247,0.46100719,0.88298886,365
+cloud_per_20_percentage_points,hko_error,0.31748941,0.18017394,0.50548514,365
+abs_day_to_day_tmax_change_per_c,bilinear_gap,-0.22776927,-0.32711330,-0.11220786,365
+abs_day_to_day_tmax_change_per_c,bilinear_error,0.20714257,0.06538576,0.32706513,365
+abs_day_to_day_tmax_change_per_c,hko_error,0.03695800,-0.08536078,0.14348265,365
